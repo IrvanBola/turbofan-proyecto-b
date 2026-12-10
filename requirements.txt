@@ -1,0 +1,16 @@
+numpy>=1.26,<3
+pandas>=2.2,<3
+scipy>=1.12,<2
+scikit-learn>=1.5,<2
+matplotlib>=3.9,<4
+ipython>=8,<10
+ipykernel>=6,<8
+nbformat>=5.7,<6
+nbclient>=0.10,<1
+psutil>=5.9,<8
+pyarrow>=15,<27
+pulp==3.3.0
+duckdb>=1.2,<3
+sqlglot>=27,<31
+threadpoolctl>=3,<4
+google-cloud-bigquery>=3.25,<4
