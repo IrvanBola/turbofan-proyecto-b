@@ -2,6 +2,28 @@
 
 Proyecto de Data Science de la Universidad Tecnológica de San Juan del Río. Estima la vida útil en vuelos, valida el pronóstico por motor y utiliza la incertidumbre para programar ocho semanas de mantenimiento en PuLP.
 
+**English summary.** Predicts how many flights a turbofan engine has left and turns the uncertainty of that prediction into an eight-week maintenance schedule. Tested on 648 flights from nine simulated engines (N-CMAPSS DS02), always predicting engines left out of training. The error drops from 21.9 to 7.7 flights against the baseline.
+
+## Resultados
+
+| Pronóstico fuera de muestra | Línea base | Modelo |
+| --- | ---: | ---: |
+| RMSE (vuelos) | 21.89 | **7.69** |
+| Puntuación NASA (menor es mejor) | 7.74 | **0.87** |
+| Cobertura del intervalo nominal de 90 % | | 89.4 % |
+
+![Vida útil real, predicción e intervalo para los nueve motores](docs/prediccion_rul.png)
+
+| Programa de taller (2 lugares por semana, 5 vuelos por semana) | Costo esperado (USD) | Fallas esperadas |
+| --- | ---: | ---: |
+| **Óptimo con intervalo** | **705,340** | 0.14 |
+| Heurística por vida útil restante | 1,173,262 | 0.10 |
+| Óptimo que ignora la incertidumbre | 5,324,797 | 2.60 |
+
+Considerar la incertidumbre baja el costo esperado 40 % frente a la heurística, a cambio de un poco más de fallas esperadas (0.14 contra 0.10).
+
+**Alcance.** Son solo nueve motores simulados, y los costos son supuestos del ejercicio. El intervalo es menos confiable al inicio de la vida del motor: en vuelos sanos su cobertura baja a 69 %.
+
 ## Archivos
 
 | Archivo | Contenido |
